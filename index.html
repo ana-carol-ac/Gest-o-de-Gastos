@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão de Gastos</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>Gestão de Gastos</h1>
+  <label>Mês <input type="month" id="mes"></label>
+</header>
+<main>
+  <section class="resumo" aria-live="polite">
+    <p>Total gasto no mês</p>
+    <strong id="total"></strong>
+    <progress id="barra" max="100" value="0" aria-label="Orçamento usado"></progress>
+    <p id="estado"></p>
+    <label>Orçamento mensal (€) <input type="number" id="orcamento" min="0" step="0.01"></label>
+  </section>
+
+  <section>
+    <h2 id="tituloForm">Novo gasto</h2>
+    <form id="form">
+      <label>Descrição <input id="descricao" required maxlength="60"></label>
+      <label>Valor (€) <input id="valor" type="number" min="0.01" step="0.01" required></label>
+      <label>Categoria <select id="categoria"></select></label>
+      <label>Data <input id="data" type="date" required></label>
+      <div>
+        <button id="guardar">Adicionar gasto</button>
+        <button type="button" id="cancelar" class="secundario" hidden>Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Por categoria</h2>
+    <ul id="categorias"></ul>
+  </section>
+
+  <section class="larga">
+    <h2>Gastos do mês</h2>
+    <ul id="lista"></ul>
+    <fieldset>
+      <legend>Exportar para CSV</legend>
+      <label>O que exportar
+        <select id="tipoExport">
+          <option value="mes">Mês selecionado</option>
+          <option value="periodo">Período específico</option>
+          <option value="ano">Ano inteiro</option>
+        </select>
+      </label>
+      <div id="camposPeriodo" hidden>
+        <label>De <input type="date" id="de"></label>
+        <label>Até <input type="date" id="ate"></label>
+      </div>
+      <label id="campoAno" hidden>Ano <input type="number" id="ano" min="2000" max="2100" step="1"></label>
+      <button type="button" id="exportar" class="secundario">Exportar CSV</button>
+    </fieldset>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
